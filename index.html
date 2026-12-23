@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拾光回响</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Microsoft YaHei",sans-serif}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#d5e3fa}
+.phone{width:390px;height:844px;border-radius:42px;background:linear-gradient(160deg,#f7f4ff,#e7f0ff,#d7e6ff);position:relative;overflow:hidden;box-shadow:0 22px 60px rgba(60,95,165,.28);display:flex;flex-direction:column}
+.top{height:40px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:600;color:#2f4266}
+main{flex:1;position:relative;overflow:hidden}
+.page{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;pointer-events:none;transform:translateX(15px);transition:.25s}
+.page.on{opacity:1;pointer-events:auto;transform:none}
+.sc{flex:1;overflow-y:auto;padding:10px 18px 86px}
+.hd{height:40px;display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:16px;padding:0 18px}
+.bk{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.65);display:grid;place-items:center;cursor:pointer}
+.card{background:rgba(255,255,255,.78);border:1.5px solid rgba(255,255,255,.95);border-radius:20px;padding:15px 16px;box-shadow:0 8px 22px rgba(90,130,210,.15);margin-bottom:12px;cursor:pointer}
+h1,h2,h3{color:#4872c4}
+.sub{font-size:12px;color:#6e82a5;margin-bottom:12px}
+.btn{width:100%;height:44px;border-radius:99px;border:none;background:linear-gradient(90deg,#9abbf7,#5c88e8);color:#fff;font-size:14px;font-weight:600;cursor:pointer}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.chip{display:inline-block;padding:3px 10px;border-radius:99px;background:#e3eeff;color:#4d76c8;font-size:11px;font-weight:600}
+.tabs{position:absolute;bottom:0;left:0;right:0;height:70px;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:space-around;border-top:1px solid #fff}
+.tab{flex:1;text-align:center;font-size:11px;color:#8b9bb7;cursor:pointer}
+.tab.on{color:#4878e2;font-weight:700}
+.tab i{display:block;font-style:normal;font-size:18px;margin-bottom:2px}
+.mid{width:52px;height:52px;border-radius:50%;background:linear-gradient(145deg,#a8c7fc,#527ee2);border:4px solid #fff;color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center;margin-top:-24px;cursor:pointer}
+.orb{width:190px;height:190px;border-radius:50%;margin:18px auto;background:radial-gradient(circle,#fff 15%,#d7e9ff 60%,#bfd8ff);box-shadow:0 12px 35px rgba(105,150,235,.25);display:grid;place-items:center;cursor:pointer}
+.hrt{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#fffbe0,#ffd166);display:grid;place-items:center;font-size:20px}
+input,textarea{border:none;background:transparent;outline:none;width:100%;font-size:13px;color:#1e2d4a}
+.bub{max-width:82%;padding:11px 14px;border-radius:18px;background:rgba(255,255,255,.88);font-size:13px;line-height:1.5;margin-bottom:10px}
+.bub.me{margin-left:auto}
+.tag{padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.72);border:1px solid #fff;color:#5a729c;font-size:12px;cursor:pointer;white-space:nowrap}
+.tag.on{background:linear-gradient(90deg,#8eb4fa,#4d7de5);color:#fff}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="top"><span>拾光回响</span><span class="chip">••• | ◎</span></div>
+  <main>
+    <section class="page on" id="p-splash">
+      <div class="sc" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center" onclick="go('p-login')">
+        <div class="orb"><div class="hrt">💛</div></div>
+        <h1 style="font-size:24px;letter-spacing:2px;margin-bottom:6px">拾光回响</h1>
+        <div class="sub">收集每一次心情回响</div>
+        <span class="chip" style="margin-top:16px">点击任意处进入</span>
+      </div>
+    </section>
+<section class="page" id="p-login">
+      <div class="sc">
+        <div style="text-align:center;margin:10px 0 18px">
+          <div class="hrt" style="margin:0 auto 10px">💛</div>
+          <h1 style="font-size:22px">拾光回响</h1>
+          <div class="sub">把心事留给时光，也留给未来</div>
+        </div>
+        <div class="card" style="cursor:default;padding:20px">
+          <div class="row" style="border-bottom:1px solid #dce7fa;padding-bottom:10px;margin-bottom:12px"><input placeholder="手机号 / 学号" value="20260108"></div>
+          <div class="row" style="border-bottom:1px solid #dce7fa;padding-bottom:10px;margin-bottom:18px"><input placeholder="验证码" value="8888"><span class="chip" onclick="toast('验证码已发送')">获取验证码</span></div>
+          <button class="btn" onclick="go('p-home')">进入拾光</button>
+          <div class="row" style="margin-top:14px;font-size:11px;color:#8093b5"><span onclick="go('p-home')">匿名体验</span><span>用户协议</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="p-home">
+      <div class="sc">
+        <div class="row" style="margin-bottom:12px"><strong style="color:#4872c4">拾光回响</strong><div class="row" style="gap:8px"><span class="chip" onclick="go('p-profile')">👤</span><span class="chip">🔔</span></div></div>
+        <div class="card" onclick="go('p-detail')">
+          <h2 style="font-size:17px;margin-bottom:4px">今日心情涟漪</h2>
+          <div class="sub">今天的情绪被温柔接住了</div>
+          <div class="row" style="justify-content:flex-start;gap:6px;flex-wrap:wrap"><span class="chip">平静</span><span class="chip">想念</span><span class="chip">期待</span><span class="chip">有点累</span></div>
+        </div>
+        <div class="card" onclick="go('p-future')">
+          <div class="row"><strong>给一年后的自己</strong><span>⋮</span></div>
+          <div class="sub" style="margin:6px 0">希望那时的我，依然敢为心动的事出发。</div>
+          <div class="row"><span class="chip">未来信箱</span><span style="font-size:11px;color:#8c9cb8">2026.12.08</span></div>
+        </div>
+        <div class="card" onclick="go('p-tree')">
+          <div class="row"><strong>深夜树洞</strong><span>⋮</span></div>
+          <div class="sub" style="margin:6px 0">把没说出口的话，交给安静的夜晚。</div>
+          <div class="row"><span class="chip">匿名倾诉</span><span style="font-size:11px;color:#8c9cb8">昨天</span></div>
+        </div>
+      </div>
+      <div class="tabs">
+        <div class="tab on" onclick="go('p-home')"><i>🏠</i>首页</div>
+        <div class="tab" onclick="go('p-wish')"><i>🤍</i>心愿</div>
+        <div class="mid" onclick="go('p-tags')">记录</div>
+        <div class="tab" onclick="go('p-tree')"><i>🕳️</i>树洞</div>
+        <div class="tab" onclick="go('p-profile')"><i>👤</i>我的</div>
+      </div>
+    </section>
+
+    <section class="page" id="p-ai">
+      <div class="hd"><span class="bk" onclick="back()">‹</span><span>AI陪伴</span><span class="bk" onclick="go('p-stats')">📊</span></div>
+      <div class="sc" id="chatBox">
+        <div style="text-align:center;margin-bottom:6px"><div class="orb" style="width:130px;height:130px;margin:6px auto 10px"><div class="hrt">💛</div></div><h1 style="font-size:22px">AI陪伴</h1><div class="sub">我在这里，听你慢慢说</div></div>
+        <div class="bub">今天心情怎么样？愿意和我说说吗？</div>
+        <div class="bub me">有点累，但还好。</div>
+        <div class="bub">辛苦啦，先深呼吸，我陪着你。</div>
+      </div>
+      <div style="padding:8px 16px 14px">
+        <div class="row" style="justify-content:flex-start;gap:6px;margin-bottom:8px;overflow-x:auto"><span class="tag" onclick="quick('平静')">平静</span><span class="tag" onclick="quick('想念')">想念</span><span class="tag" onclick="quick('期待')">期待</span><span class="tag" onclick="quick('有点累')">有点累</span></div>
+        <div class="row" style="background:#fff;border-radius:99px;padding:5px 8px 5px 14px;box-shadow:0 8px 22px rgba(90,130,210,.15)">
+          <input id="chatIn" placeholder="写下此刻的心情...">
+          <button class="chip" style="background:#6390ee;color:#fff;padding:7px 12px" onclick="sendMsg()">➤</button>
+        </div>
+      </div>
+    </section>
+<section class="page" id="p-tags">
+      <div class="hd"><span class="bk" onclick="back()">‹</span><span>情绪标签筛选</span><span class="bk" onclick="go('p-profile')">👤</span></div>
+      <div class="sc">
+        <h1 style="font-size:21px">情绪标签筛选</h1>
+        <div class="sub">选择最贴近你此刻心情的标签</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0" id="tagGrid">
+          <button class="btn" style="background:#fff;color:#5675ab;border:1.5px solid #fff">平静</button>
+          <button class="btn" style="background:#fff;color:#5675ab;border:1.5px solid #fff">焦虑</button>
+          <button class="btn" style="background:linear-gradient(90deg,#5284e8,#2e63d5)">开心</button>
+          <button class="btn" style="background:#fff;color:#5675ab;border:1.5px solid #fff">难过</button>
+          <button class="btn" style="background:#fff;color:#5675ab;border:1.5px solid #fff">期待</button>
+          <button class="btn" style="background:#fff;color:#5675ab;border:1.5px solid #fff">迷茫</button>
+        </div>
+        <div class="card" style="cursor:default"><strong>AI心灵陪伴</strong><div class="sub" style="margin:8px 0 0;line-height:1.6">我感受到你在整理心情，慢慢呼吸，允许自己此刻这样。</div></div>
+        <button class="btn" onclick="go('p-detail')">确认心情</button>
+      </div>
+    </section>
+
+    <section class="page" id="p-detail">
+      <div class="hd"><span class="bk" onclick="back()">‹</span><span>心情详情</span><span class="bk">✎</span></div>
+      <div class="sc">
+        <div style="text-align:center"><div class="orb" style="width:160px;height:160px;margin:10px auto 8px"><div style="font-size:26px;font-weight:800">10:24</div></div><div style="color:#2796b8;font-weight:700;margin-bottom:14px">平静 72%</div></div>
+        <div class="card" style="cursor:default"><div class="row" style="justify-content:flex-start;margin-bottom:8px"><span class="chip">📄</span><strong>心情记录</strong></div><div style="font-size:13px;color:#4a5e80;line-height:1.6">今天的节奏慢了下来，我开始听见自己的呼吸。有些迷茫，但也有一点期待。</div></div>
+        <div class="card" style="cursor:default"><div class="row" style="justify-content:flex-start;margin-bottom:8px"><span class="chip">👤</span><strong>AI心灵陪伴</strong></div><div style="font-size:13px;color:#4a5e80">你正在回到自己的节奏，这很珍贵。</div></div>
+        <div class="row" style="gap:12px;margin-top:16px"><button class="btn" style="background:#fff;color:#3c6fd7;border:1.5px solid #fff" onclick="go('p-ai')">继续记录</button><button class="btn" onclick="go('p-home')">完成</button></div>
+      </div>
+    </section>
+
+    <section class="page" id="p-future">
+      <div class="hd"><span class="bk" onclick="back()">‹</span><span>写给未来</span><span class="bk">⋮</span></div>
+      <div class="sc">
+        <div style="text-align:center"><h1 style="font-size:22px">写给未来</h1><div class="sub">把此刻的心情寄给以后的自己</div></div>
+        <div style="width:100px;height:100px;border-radius:50%;margin:0 auto 14px;background:linear-gradient(#7fa3e6,#e3eeff);border:3px solid #fff;display:grid;place-items:center;font-size:38px">✉️</div>
+        <div class="card" style="cursor:default;text-align:center"><input value="给未来的一封信" style="text-align:center;font-size:17px;font-weight:800;margin-bottom:10px"><textarea style="text-align:left;min-height:90px;line-height:1.6">未来的我，你好吗？我希望那时的我，依然愿意慢下来，依然相信温柔的力量。</textarea></div>
+        <div class="card" style="cursor:default"><div class="row"><strong>定时寄出</strong><span>⋮</span></div><div style="font-size:13px;color:#4e7cd8;margin:8px 0">日期：30 天后</div><div style="font-size:12px;color:#7d91b3">提醒：情绪记录完成后发送</div></div>
+        <div class="row" style="gap:12px;margin-top:12px"><button class="btn" onclick="toast('信件已保存')">保存信件</button><button class="btn" style="background:#fff;color:#4e7cd8" onclick="toast('预览模式')">预览</button></div>
+      </div>
+    </section>
+  <section class="page" id="p-wish">
+      <div class="hd"><span class="bk" onclick="go('p-home')">‹</span><span>心愿详情</span><span class="bk">☆</span></div>
+      <div class="sc">
+        <div class="card" style="cursor:default"><h1 style="font-size:20px;margin-bottom:8px">我的心愿</h1><div style="font-size:14px;margin-bottom:10px">希望那时的我，依然敢出发，也依然相信光</div><div class="row"><div class="row" style="gap:6px"><span class="chip">成长</span><span class="chip">自信</span><span class="chip">长期期待</span></div><span style="font-size:12px;color:#8c9cb8">2026.12.08</span></div></div>
+        <div class="card" style="cursor:default"><div class="row"><div><strong>心愿进度</strong><div style="font-size:17px;font-weight:800;margin:6px 0">已坚持 21 天</div><div style="font-size:12px;color:#8c9cb8">最近更新 <span style="color:#4b7ce0">今天</span></div></div><div style="width:70px;height:70px;border-radius:50%;background:conic-gradient(#6795f0 68%,#e3edff 0);display:grid;place-items:center"><div style="width:50px;height:50px;border-radius:50%;background:#f4f8ff"></div></div></div></div>
+        <div class="card" style="cursor:default"><strong>写给自己的一句话</strong><div class="sub" style="margin:6px 0 12px">别忘记照顾自己，也别忘记继续向前。</div><div class="row" style="gap:10px"><button class="btn" style="background:#fff;color:#4b7ce0" onclick="toast('编辑心愿')">编辑心愿</button><button class="btn" onclick="toast('今日已打卡')">完成打卡</button></div></div>
+      </div>
+      <div class="tabs">
+        <div class="tab" onclick="go('p-home')"><i>🏠</i>首页</div>
+        <div class="tab on" onclick="go('p-wish')"><i>💙</i>心愿</div>
+        <div class="mid" onclick="go('p-tags')">记录</div>
+        <div class="tab" onclick="go('p-tree')"><i>🕳️</i>树洞</div>
+        <div class="tab" onclick="go('p-profile')"><i>👤</i>我的</div>
+      </div>
+    </section>
+
+    <section class="page" id="p-stats">
+      <div class="hd"><span class="bk" onclick="back()">‹</span><span>心情统计</span><span class="bk">•••</span></div>
+      <div class="sc">
+        <div class="card row" style="cursor:default;text-align:center"><div><div class="sub">本月记录</div><div style="font-size:22px;font-weight:800;color:#4878e2">28<span style="font-size:12px"> 条</span></div></div><div><div class="sub">平均能量值</div><div style="font-size:22px;font-weight:800;color:#4878e2">74</div></div><div><div class="sub">高频情绪</div><div style="font-size:20px;font-weight:800;color:#4878e2">平静</div></div></div>
+        <div class="card" style="cursor:default"><strong>情绪趋势</strong><div style="height:96px;display:flex;align-items:flex-end;gap:8px;margin-top:12px;background:#eaf2ff;padding:10px;border-radius:12px"><div style="flex:1;height:35%;background:#8eb5fa;border-radius:6px"></div><div style="flex:1;height:55%;background:#8eb5fa;border-radius:6px"></div><div style="flex:1;height:42%;background:#8eb5fa;border-radius:6px"></div><div style="flex:1;height:78%;background:#6795f0;border-radius:6px"></div><div style="flex:1;height:60%;background:#8eb5fa;border-radius:6px"></div><div style="flex:1;height:88%;background:#6795f0;border-radius:6px"></div></div></div>
+        <div class="card" style="cursor:default"><strong>AI洞察</strong><div class="sub" style="margin:6px 0 0;line-height:1.6">你在周三更愿意记录心情，建议继续保持规律复盘。</div></div>
+      </div>
+      <div class="tabs">
+        <div class="tab" onclick="go('p-home')"><i>🏠</i>首页</div>
+        <div class="tab" onclick="go('p-wish')"><i>🤍</i>心愿</div>
+        <div class="mid" onclick="go('p-tags')">记录</div>
+        <div class="tab" onclick="go('p-tree')"><i>🕳️</i>树洞</div>
+        <div class="tab" onclick="go('p-profile')"><i>👤</i>我的</div>
+      </div>
+    </section>
+ <section class="page" id="p-comment">
+      <div class="hd"><span class="bk" onclick="back()">‹</span><span>匿名评论区</span><span class="bk">👤</span></div>
+      <div class="sc" id="cmtList">
+        <div class="sub">留下一句温柔的回应</div>
+        <div class="card" style="cursor:default"><div style="font-size:13px;line-height:1.6">今天又失眠了，心里有点满，希望一切都能慢慢好起来。</div><div class="row" style="font-size:11px;color:#8c9cb8;margin-top:10px"><span>2026.12.08 21:42</span><span>♡ 128</span></div></div>
+        <div class="card" style="cursor:default"><strong>晚星</strong><div style="font-size:13px;margin:6px 0">我也有过这样的夜晚，会好起来的。</div><div class="row" style="font-size:11px;color:#8c9cb8"><span>22:01</span><span>♡ 36 回复</span></div></div>
+        <div class="card" style="cursor:default"><strong>小海盐</strong><div style="font-size:13px;margin:6px 0">慢慢来，给自己一点时间，你已经很努力了。</div><div class="row" style="font-size:11px;color:#8c9cb8"><span>22:15</span><span>♡ 28 回复</span></div></div>
+      </div>
+      <div style="display:flex;gap:8px;padding:8px 16px 14px;background:rgba(255,255,255,.88)">
+        <input id="cmtIn" placeholder="写下你的安慰..." style="background:#f4f8ff;padding:10px 14px;border-radius:99px">
+        <button class="chip" style="background:#6390ee;color:#fff;padding:8px 14px" onclick="addCmt()">✈️</button>
+      </div>
+    </section>
+
+    <section class="page" id="p-tree">
+      <div class="hd"><span class="bk" onclick="go('p-home')">‹</span><span>深夜树洞</span><span class="bk">✎</span></div>
+      <div class="sc">
+        <div class="card" style="background:linear-gradient(135deg,#6d92e8,#466fd1);color:#fff;cursor:default">
+          <h2 style="color:#fff;margin-bottom:6px">把心事交给夜晚</h2>
+          <div style="font-size:12px;opacity:.9;margin-bottom:12px">匿名倾诉，温柔回响，安全守护</div>
+          <button class="btn" style="background:#fff;color:#466fd1" onclick="go('p-comment')">进入匿名评论区</button>
+        </div>
+        <div class="card" onclick="go('p-ai')"><strong>AI陪伴</strong><div class="sub" style="margin:4px 0 0">和 AI 慢慢说说心情</div></div>
+        <div class="card" onclick="go('p-stats')"><strong>查看心情统计</strong><div class="sub" style="margin:4px 0 0">AI洞察与情绪趋势</div></div>
+      </div>
+      <div class="tabs">
+        <div class="tab" onclick="go('p-home')"><i>🏠</i>首页</div>
+        <div class="tab" onclick="go('p-wish')"><i>🤍</i>心愿</div>
+        <div class="mid" onclick="go('p-tags')">记录</div>
+        <div class="tab on" onclick="go('p-tree')"><i>🕳️</i>树洞</div>
+        <div class="tab" onclick="go('p-profile')"><i>👤</i>我的</div>
+      </div>
+    </section>
+
+    <section class="page" id="p-profile">
+      <div class="hd"><span class="bk" onclick="go('p-home')">‹</span><span>个人中心</span><span class="bk">⚙</span></div>
+      <div class="sc">
+        <div class="card row" style="cursor:default">
+          <div class="row" style="justify-content:flex-start"><div class="hrt" style="width:46px;height:46px">😊</div><div><strong>拾光同学</strong><div class="sub" style="margin:0">已记录 28 条心情</div></div></div>
+          <span class="chip" onclick="go('p-login')">切换账号</span>
+        </div>
+        <div class="card" onclick="go('p-future')"><strong>写给未来</strong><div class="sub" style="margin:4px 0 0">定时心愿与未来信箱</div></div>
+        <div class="card" onclick="go('p-stats')"><strong>心情统计</strong><div class="sub" style="margin:4px 0 0">情绪趋势与 AI 洞察</div></div>
+        <div class="card" onclick="go('p-wish')"><strong>我的心愿</strong><div class="sub" style="margin:4px 0 0">已坚持 21 天</div></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+let history = [];
+function go(id) {
+  const current = document.querySelector('.page.on');
+  if (current) {
+    history.push(current.id);
+    current.classList.remove('on');
+  }
+  document.getElementById(id).classList.add('on');
+}
+function back() {
+  const id = history.pop() || 'p-home';
+  document.querySelector('.page.on').classList.remove('on');
+  document.getElementById(id).classList.add('on');
+}
+function toast(text) { alert(text); }
+function quick(text) {
+  const box = document.getElementById('chatBox');
+  box.innerHTML += `<div class="bub me">${text}</div><div class="bub">收到，我陪着你。</div>`;
+  box.scrollTop = box.scrollHeight;
+}
+function sendMsg() {
+  const input = document.getElementById('chatIn');
+  if (!input.value.trim()) return;
+  quick(input.value);
+  input.value = '';
+}
+function addCmt() {
+  const input = document.getElementById('cmtIn');
+  if (!input.value.trim()) return;
+  const list = document.getElementById('cmtList');
+  list.innerHTML += `<div class="card" style="cursor:default"><strong>匿名用户</strong><div style="font-size:13px;margin:6px 0">${input.value}</div></div>`;
+  input.value = '';
+}
+</script>
+</body>
+</html>
